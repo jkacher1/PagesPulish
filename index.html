@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>උඩුගමට අවුරුදු</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;800&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'Noto Sans Sinhala', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: '#ff9900',
+                        danger: '#ff0000',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-900 text-white overflow-hidden h-screen w-full relative">
+
+    <!-- Global Navigation -->
+    <div id="navBar" class="fixed top-4 left-4 z-50 hidden flex gap-3">
+        <button onclick="goToView('view-home')" class="bg-blue-600/80 hover:bg-blue-500 text-white p-3 px-5 rounded-full font-bold shadow-[0_0_15px_#2563eb] transition glass flex items-center">
+            <i class="fas fa-home mr-2"></i>මුල් පිටුව (Home)
+        </button>
+        <button onclick="goBack()" class="bg-gray-600/80 hover:bg-gray-500 text-white p-3 px-5 rounded-full font-bold shadow-lg transition glass flex items-center">
+            <i class="fas fa-arrow-left mr-2"></i>ආපසු (Back)
+        </button>
+    </div>
+
+    <!-- Audio Element (Hidden) -->
+    <audio id="kohaAudio" loop>
+        <!-- Place your real audio file to assets/koha.mp3 for the best result -->
+        <source src="https://actions.google.com/sounds/v1/animals/cuckoo_clock.ogg" type="audio/mpeg">
+    </audio>
+
+    <button id="muteBtn" class="fixed top-4 right-4 z-50 bg-black/50 p-3 rounded-full hidden hover:bg-black/80 transition-all border border-white/20 glass">
+        <i class="fas fa-volume-up text-white text-xl" id="muteIcon"></i>
+    </button>
+
+    <!-- VIEWS CONTAINER -->
+    <div id="views" class="relative w-full h-full">
+
+        <!-- VIEW 1: HOME (Entrance) -->
+        <div id="view-home" class="view absolute w-full h-full active flex flex-col items-center justify-center p-4">
+            <div class="absolute inset-0 bg-cover bg-center z-0 opacity-40" style="background-image: url('assets/awurudu_bg.png');"></div>
+
+            <div class="z-10 text-center w-full max-w-4xl flex flex-col items-center">
+                <h1 class="text-5xl md:text-7xl font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-orange-400 to-red-500 drop-shadow-lg tracking-wider animate-pulse">
+                    උඩුගමට අවුරුදු
+                </h1>
+
+                <div class="relative w-full h-40 mb-12 flex justify-center items-center">
+                    <!-- Koha Bird -->
+                    <img src="assets/koha.png" class="absolute left-[10%] md:left-[20%] w-24 md:w-32 animate-koha-hop object-contain drop-shadow-2xl" alt="Koha">
+                    
+                    <!-- Swing -->
+                    <div class="absolute right-[10%] md:right-[20%] w-24 md:w-32 h-64 top-[-60px] animate-swing origin-top">
+                        <img src="assets/onchilla.png" class="w-full h-full object-contain" alt="Onchilla">
+                    </div>
+                </div>
+
+                <h2 class="text-2xl md:text-4xl font-semibold mb-12 text-white drop-shadow-md leading-relaxed text-glow">
+                    දෙවන වරටත් ප්‍රතිභා යෞවන සමාජයත්,<br/>උඩුගම ළමා සමාජයත් විසින් සංවිධානය කරනු ලබන<br/>මහා බක් මහා උළෙල
+                </h2>
+
+                <div class="relative group cursor-pointer" onclick="goToView('view-committee')">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-orange-500 to-yellow-500 rounded-full blur-xl opacity-75 group-hover:opacity-100 animate-pulse-fast transition duration-1000 group-hover:duration-200"></div>
+                    <button class="relative bg-black rounded-full overflow-hidden w-32 h-32 md:w-40 md:h-40 border-4 border-yellow-500 shadow-[0_0_30px_rgba(234,179,8,0.6)] transform transition hover:scale-105">
+                        <img src="assets/kavum.png" class="w-full h-full object-cover" alt="Enter">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/10 transition">
+                            <span class="text-white font-bold text-lg text-shadow-md">ඇතුලට යන්න</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: COMMITTEE -->
+        <div id="view-committee" class="view absolute w-full h-full hidden flex flex-col items-center justify-start py-10 px-4 overflow-y-auto">
+            <div class="absolute inset-0 bg-cover bg-center z-0 opacity-30 fixed-bg" style="background-image: url('assets/awurudu_bg.png');"></div>
+            
+            <!-- Team Picture Swinging on Committee Page -->
+            <div class="fixed bottom-6 right-6 z-50 flex flex-col items-center animate-pendulum p-4 group">
+                <div class="text-sm font-bold bg-black/80 px-4 py-2 mb-3 rounded-full border border-yellow-500 text-yellow-300 drop-shadow-md text-center">
+                    හදපු අය<br/>Sathsara & Rusara
+                </div>
+                <img src="assets/team.jpg" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'" class="w-28 h-28 md:w-32 md:h-32 object-cover rounded-full border-4 border-yellow-500 shadow-[0_0_25px_#eab308]" alt="Team">
+            </div>
+
+            <div class="z-10 w-full max-w-3xl flex flex-col items-center glass p-8 rounded-3xl mt-12 mb-16">
+                <p class="text-xl md:text-3xl text-center font-bold mb-8 rgb-text drop-shadow-lg p-4 border rounded-xl border-white/20 bg-black/40">
+                    දෙවන වරටත් ප්‍රතිභා යෞවන සමාජයත්, උඩුගම ළමා සමාජයත් විසින් සංවිධානය කරනු ලබන මහා බක් මහා උළෙල
+                </p>
+
+                <h2 class="text-4xl font-bold mb-6 text-yellow-400 pb-2 border-b-2 border-yellow-400">සාමාජික මණ්ඩලය</h2>
+                
+                <ol class="text-xl md:text-2xl space-y-4 text-gray-200 list-decimal list-inside font-medium w-full px-4 md:px-12 bg-black/20 rounded-2xl p-6">
+                    <li>දිල්ෂාන් හේමන්ත</li>
+                    <li>චලනි මොලගොඩ</li>
+                    <li>සදුන් අනුරාධ</li>
+                    <li>බුද්දික අයියා</li>
+                    <li>හිරන්ත සත්සර</li>
+                    <li>ගගන නෙතුමින</li>
+                    <li>සදලු හසරංග</li>
+                    <li>රුසර සත්සිත</li>
+                    <li>හිරාන් කුමුදිත</li>
+                    <li class="list-none text-center text-yellow-300 mt-4 italic">ඇතුලු පිරිස............</li>
+                </ol>
+
+                <button onclick="goToView('view-games')" class="mt-12 px-10 py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-full text-2xl shadow-[0_0_20px_#22c55e] animate-blink-green transition-all transform hover:scale-110">
+                    ඉදිරියට යන්න <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 3: GAMES -->
+        <div id="view-games" class="view absolute w-full h-full hidden flex flex-col items-center justify-start py-10 px-4 overflow-y-auto">
+            <!-- Image Background replacing video -->
+            <div class="absolute inset-0 bg-cover bg-center z-0 opacity-40 fixed-bg" style="background-image: url('assets/awurudu_games_bg.png'); filter: blur(2px);"></div>
+            
+            <div class="z-10 w-full max-w-4xl flex flex-col items-center mt-12">
+                <h1 class="text-5xl md:text-7xl font-bold mb-10 text-white bg-black/60 px-8 py-4 rounded-full border-2 border-yellow-500 shadow-[0_0_30px_#eab308]">අවුරුදු ක්‍රීඩා</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full glass bg-black/70 p-8 rounded-3xl">
+                    <ul class="text-xl md:text-2xl space-y-3 text-white text-center md:text-left list-disc list-inside">
+                        <li>ගම හරහා දිවීම</li>
+                        <li>කෙටි දුර දිවීම</li>
+                        <li>කඹ ඇදීම</li>
+                        <li>කොට්ට පොර</li>
+                        <li>බනිස් කෑම</li>
+                        <li>හැන්ද මත දෙහි ගෙඩිය තබා ගෙන යාම</li>
+                        <li>මඩේ මුද්ද සේවීම</li>
+                        <li>බැලුම් ඩාන්ස්</li>
+                        <li>කණා මුට්ටි</li>
+                        <li>අලියට ඇහැ තැබීම</li>
+                        <li>විකට ඇදුම්</li>
+                    </ul>
+                    <ul class="text-xl md:text-2xl space-y-3 text-white text-center md:text-left list-disc list-inside mt-4 md:mt-0">
+                        <li>හොදම හිනාව</li>
+                        <li>හොදම ඇඩීම</li>
+                        <li>සැග උණු අමුත්තා සෙවීම</li>
+                        <li>බැලුම් ඇල්ලීම</li>
+                        <li>කාසිය සෙවීම</li>
+                        <li>තොප්පි පාස්</li>
+                        <li>ජන ගායනා</li>
+                        <li>අවුරුදු කීම</li>
+                        <li>ටොපි ඇහිදීම</li>
+                        <li>බැලුම් පිපිරීම</li>
+                        <li>අවුරුදු කුමරා,කුමරිය</li>
+                    </ul>
+                </div>
+                
+                <div class="mt-6 text-2xl font-bold text-yellow-300 animate-pulse glass bg-black/80 px-6 py-2 rounded-full">
+                    ඇතුළු තවත් බොහෝ දේ .......................
+                </div>
+
+                <button onclick="goToView('view-rules')" class="mt-10 px-10 py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-full text-2xl shadow-[0_0_20px_#22c55e] animate-blink-green transition-all transform hover:scale-110 mb-20 relative">
+                    ඉදිරියට යන්න <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 4: RULES -->
+        <div id="view-rules" class="view absolute w-full h-full hidden flex flex-col items-center justify-center p-4 overflow-y-auto">
+            <div class="absolute inset-0 bg-repeat z-0 opacity-60 animate-blink-danger" style="background-image: url('assets/skull.png'); background-size: 200px;">
+                <div class="absolute inset-0 bg-red-900/40 mix-blend-multiply"></div>
+            </div>
+            
+            <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+                <p class="absolute top-[10%] left-[10%] text-9xl text-red-500 font-bold opacity-30 animate-shake-hard">!</p>
+                <p class="absolute top-[40%] right-[15%] text-8xl text-red-500 font-bold opacity-30 animate-shake-hard" style="animation-delay: 0.2s">!</p>
+                <p class="absolute bottom-[20%] left-[25%] text-9xl text-red-500 font-bold opacity-30 animate-shake-hard" style="animation-delay: 0.4s">!</p>
+                <p class="absolute top-[80%] right-[30%] text-7xl text-red-500 font-bold opacity-30 animate-shake-hard" style="animation-delay: 0.1s">!</p>
+            </div>
+
+            <div class="z-10 w-full max-w-4xl flex flex-col items-center glass p-10 rounded-3xl border-4 border-red-600 bg-black/70 animate-shake shadow-[0_0_50px_#ef4444] mt-12">
+                <h1 class="text-6xl font-black mb-10 text-red-500 drop-shadow-[0_0_15px_#dc2626] uppercase tracking-widest border-b-4 border-red-600 pb-4 text-center">නීති රීති</h1>
+                
+                <ol class="text-2xl md:text-3xl space-y-8 text-white font-semibold list-decimal list-outside ml-6 md:ml-10">
+                    <li class="pl-4">ගමේ සිටි අයට පමණක් විවුර්ත වේ.</li>
+                    <li class="pl-4">වයස් මට්ටම් අනුව තමාට සුදුසු තරග වලට සහභාගී විය හැක.</li>
+                    <li class="pl-4">තරග නීති රීති නිවැරදිව අනුගමනය කල යුතුය.</li>
+                    <li class="pl-4 text-yellow-300 drop-shadow-md">ගම හරහා දිවීම තරගයට සහභාගී වන ක්‍රීඩකන් 14 වන දින රාත්‍රියට පෙර අයදුම් කරන්න.</li>
+                </ol>
+
+                <button onclick="goToView('view-contact')" class="mt-16 px-12 py-5 bg-green-500 hover:bg-green-400 text-white font-bold rounded-full text-3xl shadow-[0_0_30px_#22c55e] animate-blink-green transition-all transform hover:scale-110 border-2 border-white">
+                    ඉදිරියට යන්න <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 5: CONTACT & REVIEW -->
+        <div id="view-contact" class="view absolute w-full h-full hidden flex flex-col items-center justify-start py-10 px-4 overflow-y-auto">
+            <div class="absolute inset-0 bg-cover bg-center z-0 opacity-20 fixed-bg" style="background-image: url('assets/awurudu_bg.png'); filter: blur(5px);"></div>
+            
+            <div class="z-10 w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-8 glass p-8 rounded-3xl mt-12">
+                
+                <div class="flex flex-col items-center glass p-8 rounded-2xl bg-black/40 border border-white/10 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-9xl opacity-10 text-green-500 rotate-12 pointer-events-none"><i class="fab fa-whatsapp"></i></div>
+                    
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-blue-500">
+                        සම්බන්ධ කර ගැනීමට අවශ්‍යනම්
+                    </h2>
+                    
+                    <div class="flex flex-col space-y-6 w-full text-center z-10">
+                        <a href="https://wa.me/94764812188" target="_blank" class="w-full py-4 text-2xl font-bold bg-green-600/80 hover:bg-green-500 rounded-xl transition flex justify-center items-center gap-4 hover:-translate-y-1 hover:shadow-[0_0_20px_#22c55e]">
+                            <i class="fab fa-whatsapp text-3xl"></i> +94764812188
+                        </a>
+                        <a href="https://wa.me/94725536488" target="_blank" class="w-full py-4 text-2xl font-bold bg-green-600/80 hover:bg-green-500 rounded-xl transition flex justify-center items-center gap-4 hover:-translate-y-1 hover:shadow-[0_0_20px_#22c55e]">
+                            <i class="fab fa-whatsapp text-3xl"></i> +94725536488
+                        </a>
+                        <a href="https://wa.me/94765735875" target="_blank" class="w-full py-4 text-2xl font-bold bg-green-600/80 hover:bg-green-500 rounded-xl transition flex justify-center items-center gap-4 hover:-translate-y-1 hover:shadow-[0_0_20px_#22c55e]">
+                            <i class="fab fa-whatsapp text-3xl"></i> +94765735875
+                        </a>
+                        <a href="https://wa.me/94774955759" target="_blank" class="w-full py-4 text-2xl font-bold bg-green-600/80 hover:bg-green-500 rounded-xl transition flex justify-center items-center gap-4 hover:-translate-y-1 hover:shadow-[0_0_20px_#22c55e]">
+                            <i class="fab fa-whatsapp text-3xl"></i> +94774955759
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex flex-col glass p-8 rounded-2xl bg-black/40 border border-white/10 h-[600px] shadow-[0_0_30px_#1e40af]">
+                    <h2 class="text-2xl font-bold mb-6 text-yellow-400 text-center">ඔබගේ අදහස් පහළින් Review එකක් දෙන්න.</h2>
+                    
+                    <div class="flex flex-col mb-6">
+                        <input type="text" id="reviewerName" placeholder="ඔබගේ නම (Your Name)" class="mb-3 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white outline-none focus:border-yellow-400 transition font-bold" autocomplete="off">
+                        <textarea id="reviewText" rows="3" placeholder="ඔබගේ අදහස (Your Review)" class="mb-3 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white outline-none focus:border-yellow-400 transition resize-none font-medium"></textarea>
+                        <button onclick="addReview()" class="py-3 bg-blue-600 opacity-90 hover:opacity-100 hover:bg-blue-500 font-bold rounded-lg transition text-xl shadow-[0_0_15px_#2563eb] text-white">
+                            Review එක එක් කරන්න 
+                        </button>
+                    </div>
+
+                    <div id="reviewsList" class="flex-1 overflow-y-auto space-y-4 pr-2 custom-scrollbar p-2">
+                        <!-- Initial Dummy Review -->
+                        <div class="bg-black/60 border border-yellow-500/30 rounded-xl p-5 shadow-md">
+                            <h4 class="font-bold text-yellow-300 mb-2 text-xl flex items-center"><i class="fas fa-user-circle mr-3 text-2xl text-blue-400"></i>කසුන් මලිංග</h4>
+                            <p class="text-gray-100 text-lg">ගිය අවුරුද්දෙත් ආවා. මේ පාරත් සුපිරි වෙයි කියලා හිතනවා. ජය වේවා උඩුගම කොල්ලො ටිකට! 🔥</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mt-8 mb-10 text-center text-gray-400">
+                <p>&copy; 2026 උඩුගම ළමා සමාජය. All Rights Reserved.</p>
+            </div>
+            
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
